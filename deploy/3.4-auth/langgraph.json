@@ -1,0 +1,5 @@
+{
+  "dependencies": ["."],
+  "graphs": { "notes": "./agent.py:graph" },
+  "auth": { "path": "./auth.py:auth" }
+}

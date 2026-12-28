@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+# files the demos write next to themselves
+build/1.4-agents-md-and-skills/skills_root/
+build/1.5-sandboxing/sbx/
+
+mine/
+# IDE settings and local Agent Server databases
+.idea/
+.langgraph_api/

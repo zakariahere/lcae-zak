@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="answers">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LCAE mock exam 01: answer key</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=League+Gothic&display=swap" rel="stylesheet">
+<style>
+  /* Spatial noir: two values and one red. Night and Paper grounds, square corners, hard rules. */
+  :root {
+    --night: #08090b;
+    --night-raised: #14171a;
+    --night-rule: #2a2f34;
+    --night-text: #f3f4f2;
+    --night-soft: #c3c7ca;
+    --night-mute: #92989d;
+    --night-signal: #d4142a;
+
+    --surface: #f3f4f2;
+    --surface-raised: #ffffff;
+    --surface-subtle: #e6e8e6;
+    --text: #08090b;
+    --text-secondary: #3a4045;
+    --text-muted: #5a6166;
+    --border: #cdd1d2;
+    --border-strong: #737a80;
+    --slab: #08090b;
+    --on-slab: #f3f4f2;
+    --on-slab-soft: #c3c7ca;
+    --signal-fill: #c4122a;
+    --sodium: #805200;
+
+    --display: 'League Gothic', 'Arial Narrow', Impact, sans-serif;
+    --body: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --measure: 780px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; border-radius: 0; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--surface-subtle);
+    padding: 1px 5px;
+  }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+  /* ---------- Night ground: hero ---------- */
+  .hero {
+    background: var(--night);
+    color: var(--night-text);
+    padding: 56px 24px 48px;
+  }
+  .hero-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(60px, 9vw, 124px);
+    line-height: 0.9;
+    margin: 0 0 20px;
+    letter-spacing: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.14em;
+    flex-wrap: wrap;
+  }
+  .slash {
+    display: inline-block;
+    width: 0.11em;
+    height: 0.78em;
+    background: var(--night-signal);
+    transform: skewX(-38deg);
+    margin: 0 0.1em 0.06em;
+  }
+  .hero p { margin: 0 0 10px; color: var(--night-soft); max-width: 46ch; }
+  .hero p strong { color: var(--night-text); font-weight: 600; }
+  .hero .meta { font-size: 14px; color: var(--night-mute); }
+  #cloud { width: 100%; height: 260px; display: block; }
+
+  /* ---------- Paper ground: workspace ---------- */
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--surface);
+    border-bottom: 1px solid var(--text);
+  }
+  .bar-inner {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 12px 24px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+  }
+  .tally { font-weight: 600; font-size: 15px; margin-right: auto; font-variant-numeric: tabular-nums; }
+  .tally span { color: var(--text-muted); font-weight: 400; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip, .reset {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    padding: 5px 11px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.16s var(--ease), color 0.16s var(--ease);
+  }
+  .chip:hover, .reset:hover { border-color: var(--text); }
+  .chip[aria-pressed="true"] { background: var(--slab); color: var(--on-slab); border-color: var(--slab); }
+  .reset { color: var(--text-secondary); }
+  .track { height: 4px; background: var(--border); }
+  .fill { height: 100%; width: 0; background: var(--signal-fill); transition: width 0.3s var(--ease); }
+
+  main { max-width: var(--measure); margin: 0 auto; padding: 8px 24px 72px; }
+  .q { padding: 40px 0 36px; border-bottom: 1px solid var(--border); }
+  .q[hidden] { display: none; }
+  .q-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+  .q-num { font-family: var(--display); font-size: 40px; line-height: 1; }
+  .q-tag { font-size: 14px; color: var(--text-muted); }
+  .q-tag b { color: var(--text); font-weight: 600; }
+  .q-state { margin-left: auto; font-size: 14px; font-weight: 600; }
+  .q-state.miss { color: var(--sodium); }
+  .q-text { font-size: 18px; font-weight: 500; line-height: 1.45; margin: 0 0 14px; }
+  .q-pick { font-size: 14px; color: var(--text-muted); margin: 0 0 12px; }
+  pre {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+    background: var(--slab);
+    color: var(--on-slab);
+    padding: 16px 18px;
+    margin: 0 0 16px;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .opts { display: grid; gap: 8px; }
+  .opt {
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    align-items: start;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    background: var(--surface-raised);
+    border: 1px solid var(--border-strong);
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color 0.16s var(--ease), background 0.16s var(--ease);
+  }
+  .opt:hover:not(:disabled) { border-color: var(--text); }
+  .opt .letter {
+    font-family: var(--mono);
+    font-size: 14px;
+    border: 1px solid currentColor;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+  }
+  .opt .mark { font-size: 13px; font-weight: 600; white-space: nowrap; padding-top: 3px; }
+  .opt[aria-pressed="true"] { border-color: var(--text); box-shadow: inset 5px 0 0 var(--text); }
+  .opt:disabled { cursor: default; color: var(--text); }
+  .opt.right {
+    background: var(--slab);
+    color: var(--on-slab);
+    border-color: var(--slab);
+    box-shadow: none;
+  }
+  .opt.right code { background: #24292e; color: var(--on-slab); }
+  .opt.wrong { border: 2px solid var(--sodium); box-shadow: none; padding: 11px 13px; }
+  .opt.wrong .mark, .opt.wrong .letter { color: var(--sodium); }
+  .opt.dim { color: var(--text-muted); border-color: var(--border); background: transparent; }
+  .check {
+    margin-top: 12px;
+    background: var(--slab);
+    color: var(--on-slab);
+    border: 1px solid var(--slab);
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .check:disabled { background: transparent; color: var(--text-muted); border-color: var(--border); cursor: default; }
+  .why {
+    margin-top: 18px;
+    border-left: 5px solid var(--text);
+    padding: 4px 0 4px 18px;
+  }
+  .why[hidden] { display: none; }
+  .verdict { font-weight: 700; font-size: 18px; margin: 0 0 6px; }
+  .verdict.miss { color: var(--sodium); }
+  .why p { margin: 0 0 10px; color: var(--text-secondary); }
+  .why p.trap { color: var(--text); }
+  .why p.trap b { font-weight: 600; }
+  .why a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+  .why a:hover { color: var(--text-secondary); }
+
+  /* ---------- Night ground: scorecard ---------- */
+  .score { background: var(--night); color: var(--night-text); padding: 64px 24px 72px; }
+  .score-inner { max-width: var(--measure); margin: 0 auto; }
+  .score h2 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 6vw, 76px); line-height: 1; margin: 0 0 8px; }
+  .score .lead { color: var(--night-soft); margin: 0 0 28px; }
+  .dom { display: grid; grid-template-columns: 90px 1fr 110px; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--night-rule); }
+  .dom:last-of-type { border-bottom: 1px solid var(--night-rule); }
+  .dom .name { font-weight: 600; }
+  .dom .rail { height: 10px; background: var(--night-raised); border: 1px solid var(--night-rule); }
+  .dom .rail i { display: block; height: 100%; width: 0; background: var(--night-text); transition: width 0.3s var(--ease); }
+  .dom .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--night-soft); font-size: 14px; }
+  .note { margin-top: 28px; font-size: 14px; color: var(--night-mute); max-width: 62ch; }
+  .note a { color: var(--night-soft); }
+
+  @media (max-width: 760px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    #cloud { height: 180px; }
+    .opt { grid-template-columns: 30px 1fr; }
+    .opt .mark { grid-column: 2; padding-top: 0; }
+    .dom { grid-template-columns: 70px 1fr 90px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Mock exam<span class="slash" aria-hidden="true"></span>01</h1>
+      <p><strong>LangChain Certified Agent Engineer.</strong> 40 questions across Build, Test, Deploy and Monitor. This is the answer key: every answer is shown with its explanation.</p>
+      <p class="meta">To test yourself first, open mock-exam-01.html.</p>
+    </div>
+    <canvas id="cloud" role="img" aria-label="Your score, drawn as a cloud of dots"></canvas>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="bar-inner">
+    <div class="tally" id="tally" aria-live="polite"></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by exam section"></div>
+    <button class="reset" id="reset" type="button">Reset</button>
+  </div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</div>
+
+<main id="list"></main>
+
+<section class="score" id="score">
+  <div class="score-inner">
+    <h2 id="score-title">0 of 40</h2>
+    <p class="lead" id="score-lead">Answer a question to start the scorecard.</p>
+    <div id="doms"></div>
+    <p class="note">These questions are my own wording. The concepts and correct answers come from a 40-question CertSafari practice run (scored 40 of 40) and each explanation was checked against <a href="https://docs.langchain.com">docs.langchain.com</a> on 26 December 2026. Your progress is saved in this browser.</p>
+  </div>
+</section>
+
+<script>
+const DOCS = "https://docs.langchain.com";
+const Q = [
+  { d: "Test", t: "Dataset curation",
+    q: "You are building a dataset so a correctness evaluator can compare each agent answer with a gold answer. What does every example need?",
+    o: ["Only its inputs. The evaluator works out the right answer by itself.",
+        "Its inputs together with a reference output: the answer you expect.",
+        "A split name such as `test`, so the evaluator knows which rows count.",
+        "The ID of the production trace it came from."],
+    a: [1],
+    why: "A reference-based evaluator reads the example's reference output and compares it with what your agent produced. Without one, only reference-free checks (tone, format, safety) can run. Splits and trace links help you organise a dataset, but neither gives the evaluator anything to compare against.",
+    trap: "Inputs-only datasets are valid, just not for grading correctness against a known answer.",
+    doc: ["Evaluation types", "/langsmith/evaluation-types"] },
+
+  { d: "Test", t: "Online vs offline",
+    q: "Before merging a change, you want to prove that one refund-calculation tool returns exactly the right JSON for 15 edge cases you wrote by hand. Which setup fits?",
+    o: ["An online evaluator on production traces with the sampling rate set to 1.0.",
+        "An offline experiment on a small dataset of those inputs, scored only by a reference-free helpfulness judge.",
+        "An offline experiment on a small dataset of those inputs, each scored against its stored expected output.",
+        "An Insights analysis of the last 7 days of traffic."],
+    a: [2],
+    why: "This is a unit-style check: fixed inputs, known answers, run before release. That is offline evaluation with reference outputs, and a code evaluator doing an exact comparison is the cheapest reliable scorer. Online evaluation scores live traffic, where no expected answer exists.",
+    trap: "A reference-free judge can say the output looks reasonable. It cannot say the JSON is exactly right.",
+    doc: ["Evaluation types", "/langsmith/evaluation-types"] },
+
+  { d: "Build", t: "Sandboxing",
+    q: "A data-science assistant should keep its installed libraries and its cloned repository across every conversation a customer has with that assistant. Which sandbox scope fits, and what do you have to plan for?",
+    o: ["Thread-scoped. Nothing to plan: the sandbox is cleaned up when its TTL expires.",
+        "Assistant-scoped. State piles up, so set a provider TTL, reset from snapshots now and then, or add cleanup.",
+        "Thread-scoped. Share the environment by copying thread metadata to each new thread.",
+        "Assistant-scoped. Wipe the sandbox after every run so conversations stay independent."],
+    a: [1],
+    why: "Thread-scoped gives each conversation a fresh sandbox. Assistant-scoped shares one sandbox across all conversations of an assistant, which is what keeps the packages and the repo. The cost is that files and installs accumulate, so the docs tell you to configure a TTL with the provider, reset from snapshots, or write cleanup logic.",
+    trap: "Wiping after every run throws away exactly the state you chose assistant scope to keep.",
+    doc: ["Going to production: sandbox lifecycle", "/oss/python/deepagents/going-to-production"] },
+
+  { d: "Test", t: "Dataset curation",
+    q: "One experiment should run only on the regression cases of a dataset and another only on the edge cases. Which dataset feature is made for this?",
+    o: ["A dataset schema that validates each example's fields.",
+        "Version tags that mark the dataset's state at a point in time.",
+        "Splits: named groups you add examples to and then target in an experiment.",
+        "A second tracing project per group."],
+    a: [2],
+    why: "Splits partition one dataset into named subsets, and an experiment can be pointed at a single split. Version tags pin a moment in the dataset's history, which helps reproducibility. A schema only validates the shape of examples.",
+    doc: ["Create and manage dataset splits", "/langsmith/manage-datasets-in-application#create-and-manage-dataset-splits"] },
+
+  { d: "Build", t: "Sandboxing",
+    q: "Your deep agent runs code in a sandbox and has to call a payments API. Which two approaches keep the API key out of reach of the sandbox?",
+    o: ["Define a tool that runs on the host, outside the sandbox, and makes the authenticated call there.",
+        "Export the key as an environment variable inside the sandbox, but give it a short lifetime.",
+        "Send requests through a proxy outside the sandbox that adds the credential on the way out.",
+        "Write the key to a file inside the sandbox that only root can read.",
+        "Tell the model in the system prompt never to print the key."],
+    a: [0, 2],
+    why: "The docs are blunt: never put secrets inside a sandbox. A prompt-injected agent can read and send out anything the sandbox can reach, including environment variables and mounted files. The two safe patterns keep the key outside: a host-side tool that makes the call (the recommended one), or a proxy that attaches the credential after the request leaves the sandbox.",
+    trap: "A short-lived or narrowly scoped key is damage control for when you are forced to inject one. It is not a safe pattern.",
+    doc: ["Sandboxes: handling secrets safely", "/oss/python/deepagents/sandboxes#security-considerations"] },
+
+  { d: "Build", t: "Context engineering",
+    q: "The main agent kept running out of context while auditing logs, so the work moved to a subagent. Each delegation still makes about 40 `read_log` calls. Which two statements are true?",
+    code: `auditor = {
+    "name": "log-auditor",
+    "description": "Scans service logs and reports anomalies",
+    "system_prompt": "Audit the logs. Answer in at most 10 bullet points.",
+    "tools": [read_log, query_metrics],
+}
+agent = create_deep_agent(model=model, subagents=[auditor])`,
+    o: ["The subagent starts with a clean history and hands back only its final answer, so the 40 tool results never enter the main agent's context.",
+        "The subagent starts from a copy of the main agent's whole conversation.",
+        "Context passed at invoke time, such as a tenant ID, is still readable by tools inside the subagent.",
+        "Every `read_log` result is also appended to the main agent's messages.",
+        "The subagent's findings are saved to cross-thread memory automatically."],
+    a: [0, 2],
+    why: "A subagent gets a fresh context holding just the task it was handed. It does its noisy work there and returns one final message, so the main agent's history grows by a single tool result. Runtime context supplied at invoke time is passed down to subagents.",
+    trap: "The 10-bullet limit only shapes the report. The saving comes from the separate context, not from the prompt.",
+    doc: ["Deep Agents context engineering", "/oss/python/deepagents/context-engineering"] },
+
+  { d: "Build", t: "create_agent vs deepagents",
+    q: "Your deep agent should keep a checklist of subtasks and tick items off as it works through a long job, and you do not want to write state-tracking code. Which capability does this?",
+    o: ["The `task` tool, which hands work to a subagent with its own context.",
+        "The `write_todos` tool, provided by `TodoListMiddleware`.",
+        "`SummarizationMiddleware`, which compresses old messages.",
+        "`HumanInTheLoopMiddleware`, which pauses tool calls for approval."],
+    a: [1],
+    why: "`write_todos` gives the model a structured task list it can create and revise during a run. The list lives in agent state, so a UI can stream it. A version detail worth knowing: since deepagents v0.7 planning is opt-in, so you pass `TodoListMiddleware` yourself. Before v0.7 it was included by default.",
+    trap: "`task` delegates work. It does not track it.",
+    doc: ["Deep Agents overview: task planning", "/oss/python/deepagents/overview#task-planning"] },
+
+  { d: "Test", t: "Dataset curation",
+    q: "Which four of these are real ways to add examples to a LangSmith dataset?",
+    o: ["Assign existing examples to a `test` split.",
+        "Import a CSV or JSONL file.",
+        "Tag a version of the dataset.",
+        "Send runs through an annotation queue, where a reviewer can correct them before they are added.",
+        "Multi-select runs or threads in tracing and choose Add to Dataset.",
+        "Generate synthetic examples with an LLM from the dataset's schema and existing examples."],
+    a: [1, 3, 4, 5],
+    why: "Besides typing examples by hand, LangSmith documents four routes: file import, Add to Dataset from selected runs or threads, annotation queues (edits a reviewer makes to a run are copied into the dataset), and AI-generated synthetic examples, which need a dataset schema and some existing examples. Splits and version tags organise examples that are already there.",
+    doc: ["Manage datasets in the UI", "/langsmith/manage-datasets-in-application"] },
+
+  { d: "Build", t: "AGENTS.md and SKILL.md",
+    q: "All three sources below contain a skill named `deploy-checklist`. Which three statements are correct?",
+    code: `agent = create_deep_agent(
+    model=model,
+    skills=["/skills/base/", "/skills/team/", "/skills/project/"],
+)`,
+    o: ["The agent uses the copy from `/skills/project/`.",
+        "Creating the agent fails, because skill names must be unique across sources.",
+        "Without the project source, the team copy would win over the base copy.",
+        "Overriding leaves the base files untouched. It only decides which copy the agent sees.",
+        "`skills` accepts at most two sources: one base and one override."],
+    a: [0, 2, 3],
+    why: "When several sources hold a skill with the same name, the source listed later in `skills` wins. That is what makes layering work: general skills first, more specific ones after. Nothing fails and nothing is deleted.",
+    doc: ["Deep Agents skills", "/oss/python/deepagents/skills"] },
+
+  { d: "Test", t: "Evaluator alignment",
+    q: "You are aligning an LLM-as-judge with human labels in LangSmith. How many labelled examples do the docs suggest starting with, and what should they look like?",
+    o: ["About 5, all of them failures, since failures teach the judge most.",
+        "One per feedback key.",
+        "At least 20, varied and balanced between passing and failing labels.",
+        "At least 500, sampled at random from production."],
+    a: [2],
+    why: "The guidance is to start with at least 20 labelled examples and keep them diverse and balanced between 0 and 1 labels. With fewer, or with nearly all labels the same, a high alignment score mostly shows that the sample was easy.",
+    doc: ["Improve LLM-as-judge evaluators using human feedback", "/langsmith/improve-judge-evaluator-feedback"] },
+
+  { d: "Monitor", t: "Alerting",
+    q: "A search agent got slower after a release. On-call should be paged only if the slowdown lasts, not for one slow request. Which alert matches?",
+    o: ["A Latency alert over a 1-minute window with a low threshold.",
+        "A Latency alert over a 15-minute window, filtered to this agent's runs.",
+        "An Errors alert on error percent over 15 minutes.",
+        "A Run Count alert that fires when volume drops."],
+    a: [1],
+    why: "A Latency alert compares the average run time over the window with your threshold. The window can be 1 to 60 minutes (default 5). A longer window smooths out one slow request, so the alert fires only when the average stays high. A filter on run type or tag keeps other traffic out of the average.",
+    trap: "Errors and Run Count measure other things. A slow agent can be error-free and busy.",
+    doc: ["Alerts", "/langsmith/alerts"] },
+
+  { d: "Deploy", t: "Storage durability",
+    q: "A team audits the environment variables of a self-hosted Agent Server. Which two statements are accurate?",
+    o: ["`LANGGRAPH_POSTGRES_POOL_MAX_SIZE` is an upper bound per replica, so 4 replicas at 150 can open up to 600 connections.",
+        "`LANGGRAPH_POSTGRES_POOL_MAX_SIZE` chooses which Postgres database stores checkpoints.",
+        "`MOUNT_PREFIX` serves the API under a path prefix, for example behind a reverse proxy. It has nothing to do with storage.",
+        "`MOUNT_PREFIX` is the folder where checkpoints are written to disk.",
+        "Raising the pool size makes checkpoint writes synchronous."],
+    a: [0, 2],
+    why: "`LANGGRAPH_POSTGRES_POOL_MAX_SIZE` caps the Postgres connection pool for each replica (default 150), so the total scales with the replica count. `MOUNT_PREFIX` is a routing setting for self-hosted servers behind a proxy or load balancer. Neither selects a storage backend.",
+    trap: "Names that sound storage-related are the bait here. Read what each variable controls, not what its name suggests.",
+    doc: ["Environment variables (self-hosted)", "/langsmith/env-var-self-hosted"] },
+
+  { d: "Deploy", t: "Authentication and authorization",
+    q: "In a multi-tenant deployment, a user who lists threads must see only their own, and you do not want filtering code in every route. Which handler does this?",
+    o: ["`@auth.authenticate`, returning `{\"owner\": ctx.user.identity}`.",
+        "`@auth.on.threads.create`, returning `{\"owner\": ctx.user.identity}`.",
+        "`@auth.on.threads.search`, returning `{\"owner\": ctx.user.identity}`.",
+        "No handler: compare the owner inside each graph node."],
+    a: [2],
+    why: "Listing threads is the `search` action on the `threads` resource. When an `@auth.on` handler returns a filter dictionary, the server applies it to the query, so only matching threads come back. `@auth.authenticate` answers a different question (who is calling) and returns an identity, not a filter.",
+    trap: "A `create` handler can stamp the owner into metadata, and the search filter then matches on it. You usually want both, but only `search` filters a list.",
+    doc: ["Authentication and access control", "/langsmith/auth"] },
+
+  { d: "Monitor", t: "Grouping traces",
+    q: "You are choosing an ID format for conversation threads before adding tracing. The IDs should sort by creation time and follow LangSmith's recommendation. Which format?",
+    o: ["UUID v4: fully random.",
+        "UUID v5: a hash of the user ID and a namespace.",
+        "UUID v7: a timestamp first, random bits after.",
+        "An incrementing integer per user."],
+    a: [2],
+    why: "LangSmith recommends UUID v7 for thread IDs. The leading bits are a millisecond timestamp, so the IDs sort by creation time and stay unique. The SDK ships a helper: `from langsmith import uuid7`.",
+    doc: ["Configure threads", "/langsmith/threads"] },
+
+  { d: "Build", t: "Middleware",
+    q: "Which three of these does `PIIMiddleware` detect with its built-in types, with no custom detector?",
+    o: ["IP address", "Phone number", "URL", "Email address", "Passport number", "National ID number"],
+    a: [0, 2, 3],
+    why: "The built-in types are `email`, `credit_card`, `ip`, `mac_address` and `url`. Anything else, phone numbers and government IDs included, needs a custom type with your own detector.",
+    trap: "Phone numbers feel like an obvious built-in. They are not.",
+    doc: ["Built-in middleware: PII detection", "/oss/python/langchain/middleware/built-in"] },
+
+  { d: "Deploy", t: "Hosting options",
+    q: "A small team wants only the agent runtime: Agent Server in Docker Compose on their own machines, their own PostgreSQL and Redis, and no UI for managing deployments. Which option is that?",
+    o: ["Cloud", "Hybrid", "Self-hosted with control plane", "Standalone server"],
+    a: [3],
+    why: "Standalone server is the runtime with no control plane. You run the Agent Server containers with Docker, Compose or Kubernetes and bring your own PostgreSQL, Redis and LangSmith license. Hybrid keeps a LangChain-managed control plane. Self-hosted with control plane runs both planes in your Kubernetes cluster. Cloud is fully managed.",
+    doc: ["Deployment overview", "/langsmith/deploy-overview"] },
+
+  { d: "Test", t: "Interpreting experiments",
+    q: "A dataset has 10 examples. After a prompt change the pass rate moves from 60% to 70%. What matters most before you call the new prompt better?",
+    o: ["One example changing its result moves the score 10 points, so this could be run-to-run noise.",
+        "Pass rate says nothing about latency.",
+        "The two experiments have different names, so they cannot be compared.",
+        "The dataset has no splits."],
+    a: [0],
+    why: "With 10 examples each one is worth 10 points, and LLM outputs vary between runs. A one-example difference sits inside that noise. Run with repetitions (`num_repetitions`) to see the spread, and add examples, before you trust the difference.",
+    doc: ["Evaluate with repetitions", "/langsmith/repetition"] },
+
+  { d: "Monitor", t: "Cost tracking",
+    q: "You report cost yourself for a run LangSmith cannot price. Which three fields are recognised inside `usage_metadata`?",
+    o: ["`input_cost`", "`price_per_token`", "`output_cost`", "`currency`", "`total_cost`", "`cost_estimate`"],
+    a: [0, 2, 4],
+    why: "`usage_metadata` takes token counts and, when you compute the money yourself, `input_cost`, `output_cost` and `total_cost` (plus optional detail breakdowns). Send them when pricing is non-linear or the run is not an LLM call. Otherwise LangSmith derives cost from the token counts and its model pricing table.",
+    doc: ["Cost tracking", "/langsmith/cost-tracking"] },
+
+  { d: "Build", t: "Middleware",
+    q: "Which two middleware hooks are wrap-style: they surround the call and receive a handler to invoke?",
+    o: ["`before_model`", "`wrap_model_call`", "`after_agent`", "`wrap_tool_call`", "`before_agent`"],
+    a: [1, 3],
+    why: "The two wrap hooks receive the request and a handler. Your code decides whether to call the handler, how many times, and what to do with the result. That is how retries, fallbacks and caching are built. With several middleware, `before_*` hooks run first to last, `after_*` hooks last to first, and `wrap_*` hooks nest with the first middleware outermost.",
+    doc: ["Custom middleware", "/oss/python/langchain/middleware/custom"] },
+
+  { d: "Test", t: "Evaluator alignment",
+    q: "While aligning a judge you find six examples where it disagrees with the human label. You read them and see the same misunderstanding each time. What is the next step?",
+    o: ["Delete those six examples and re-run.",
+        "Change the human labels to match the judge.",
+        "Add instructions to the judge prompt that address that misunderstanding, then test again.",
+        "Accept the current score as the target."],
+    a: [2],
+    why: "Alignment is a loop: test the judge against human labels, read the disagreements, fix the prompt for the pattern you found, test again. The human labels are the ground truth, so editing or removing them to raise the score only hides the problem.",
+    doc: ["Improve LLM-as-judge evaluators using human feedback", "/langsmith/improve-judge-evaluator-feedback"] },
+
+  { d: "Test", t: "Evaluator alignment",
+    q: "A judge reaches a 96% alignment score. Which two facts would make you distrust that number?",
+    o: ["Nearly all labelled examples are passes, and rare production cases are missing.",
+        "Two reviewers labelled the examples.",
+        "The labelled set is about ten examples from a single user flow.",
+        "The judge returns a boolean.",
+        "The score was computed in the LangSmith UI."],
+    a: [0, 2],
+    why: "An alignment score is only as good as the labelled set behind it. If almost every label is a pass, a judge that says pass to everything scores high. If the set is tiny or covers one flow, the score says nothing about the rest of production.",
+    doc: ["Improve LLM-as-judge evaluators using human feedback", "/langsmith/improve-judge-evaluator-feedback"] },
+
+  { d: "Build", t: "AGENTS.md and SKILL.md",
+    q: "Which three statements correctly separate `AGENTS.md` from `SKILL.md` in Deep Agents?",
+    o: ["`AGENTS.md`, passed through `memory=`, is put in the system prompt at startup.",
+        "A `SKILL.md` body is read only when the task matches the skill.",
+        "Both files need `name` and `description` frontmatter.",
+        "`AGENTS.md` holds standing conventions. A skill is one specific, on-demand capability.",
+        "`AGENTS.md` is for human readers and the agent ignores it.",
+        "A skill must be a single file with no supporting folders."],
+    a: [0, 1, 3],
+    why: "Memory files are always-on context: `MemoryMiddleware` loads them into the system prompt. Skills use progressive disclosure: `SkillsMiddleware` puts only each skill's name and description in the prompt, and the agent reads the body, then any supporting files, when it needs them. Only `SKILL.md` requires frontmatter, and a skill folder can carry `scripts/`, `references/` and `assets/`.",
+    doc: ["Deep Agents skills", "/oss/python/deepagents/skills"] },
+
+  { d: "Deploy", t: "Authentication and authorization",
+    q: "Each user has long-term memories in the deployment's Store. No caller may read another user's items. How do you scope access?",
+    o: ["In an `@auth.on.store` handler, put the caller's identity at the front of the namespace.",
+        "In `langgraph.json`, configure one Store database per user.",
+        "In `@auth.on.threads`, add owner metadata. The Store inherits it.",
+        "Encrypt each value with a key derived from the user's password."],
+    a: [0],
+    why: "Store items are addressed by namespace, not by metadata filters. An `@auth.on.store` handler can rewrite the namespace on every put, get, search and delete so it starts with the caller's identity. A user then cannot address anything outside their own prefix.",
+    trap: "Thread metadata filters do not carry over to the Store. It is a separate resource with its own handler.",
+    doc: ["Authentication and access control", "/langsmith/auth"] },
+
+  { d: "Deploy", t: "Multi-region serving",
+    q: "Your users are in the US, the EU and Australia, and you want low latency for all of them. What should you expect from LangSmith Deployment?",
+    o: ["One deployment replicates itself to every region that sends traffic.",
+        "A setting on the deployment turns on global routing and mirrors threads between regions.",
+        "You create and run a deployment in each region you need. Nothing replicates across regions for you.",
+        "Pointing the SDK at the EU endpoint serves every region from the nearest edge."],
+    a: [2],
+    why: "A LangSmith organization lives in one region, chosen at sign-up, and its Agent Servers run in that region's cloud location. Regions are separate instances with their own URLs and keys, and an organization cannot be moved. Serving three continents means a deployment per region, and threads and checkpoints are not shared between them.",
+    doc: ["LangSmith Cloud regions", "/langsmith/cloud-regions"] },
+
+  { d: "Monitor", t: "Grouping traces",
+    q: "Which two metadata keys make LangSmith group traces into one thread?",
+    o: ["`trace_id`", "`session_id`", "`run_id`", "`thread_id`", "`user_id`", "`correlation_id`"],
+    a: [1, 3],
+    why: "Put the same value under `session_id` or `thread_id` in the metadata of every trace of a conversation. Set it on child runs too: runs without it are left out when LangSmith filters by thread or adds up a thread's tokens and cost.",
+    doc: ["Configure threads", "/langsmith/threads"] },
+
+  { d: "Test", t: "Code evaluators vs LLM-as-judge",
+    q: "This judge prompt gives scores that move by 2 to 3 points between identical runs, and nobody can tell from a 6 what to fix. Quality here is subjective, so you keep an LLM judge. Which two changes help most?",
+    code: `You are grading a customer-support reply.
+Give it a score from 1 to 10 for overall quality.
+
+Ticket: {inputs}
+Reply: {outputs}`,
+    o: ["Return boolean or categorical labels, each with a written definition, in place of the 1 to 10 scale.",
+        "Average the 1 to 10 score over more runs and show the average.",
+        "Split it into narrow judges, for example policy accuracy and tone, each with its own criteria.",
+        "Replace it with a code evaluator that counts words.",
+        "Score 100% of production traces."],
+    a: [0, 2],
+    why: "Wide, vague scales are where judges wobble: nothing separates a 6 from a 7. A few labels with definitions give the model a decision it can repeat, and one narrow judge per criterion tells you which thing failed. Averaging hides the noise without removing it, and a word count measures something else.",
+    doc: ["Evaluation concepts", "/langsmith/evaluation-concepts"] },
+
+  { d: "Deploy", t: "Storage durability",
+    q: "Customers keep one thread for months and come back every few days. With this config, threads older than 14 days return not-found even if they were used yesterday. You still want to limit checkpoint growth and keep every thread resumable. What do you change?",
+    code: `{
+  "graphs": { "helpdesk": "./agent.py:graph" },
+  "checkpointer": {
+    "ttl": {
+      "strategy": "delete",
+      "sweep_interval_minutes": 120,
+      "default_ttl": 20160
+    }
+  }
+}`,
+    o: ["Raise `sweep_interval_minutes` so the sweeper runs less often.",
+        "Set `strategy` to `keep_latest`.",
+        "Add a `store.ttl` block with `refresh_on_read` set to true.",
+        "Raise `sweep_limit`."],
+    a: [1],
+    why: "With `delete`, the clock starts when the TTL is applied and activity does not reset it, so a busy thread is still removed after `default_ttl` minutes (20160 is 14 days). `keep_latest` keeps the thread and its latest checkpoint, deletes older checkpoint data, and its window refreshes when a run finishes or state is updated.",
+    trap: "`store.ttl` governs Store items (long-term memory), not thread checkpoints.",
+    doc: ["Configure TTL", "/langsmith/configure-ttl"] },
+
+  { d: "Monitor", t: "Alerting",
+    q: "Seven requests failed in this window, yet the alert stayed silent. Why?",
+    code: `rule: tool-failures   metric: Errors (Percent)   window: 10 min
+condition: >= 5       filter: Run Type = llm
+
+10:00-10:10
+run_type  name             status    runs
+chain     TravelAgent      error        7
+llm       choose_action    success     66
+llm       write_reply      success     59
+tool      lookup_fares     error        7
+tool      hold_seat        success     40
+
+10:10  value = 0.0  ->  not fired`,
+    o: ["The 10-minute window averaged the failures away.",
+        "Tool runs cannot carry an error status.",
+        "The filter keeps only `llm` runs, and none of those failed.",
+        "The threshold is read as 5 errors per minute."],
+    a: [2],
+    why: "An alert's filter decides which runs enter the calculation. Only `llm` runs are counted here and all 125 succeeded, so the error percent is 0. The failures sit on the `tool` runs and on the root `chain` run. Filter on those, or drop the run-type filter, and the alert fires.",
+    doc: ["Alerts", "/langsmith/alerts"] },
+
+  { d: "Deploy", t: "Authentication and authorization",
+    q: "This user can sign in and list threads. Which part of the auth flow produced the response?",
+    code: `DELETE /threads/7f3a
+Authorization: Bearer <valid token, sub=u-552, role=reader>
+
+HTTP/1.1 403 Forbidden
+{"detail": "Readers cannot delete threads"}`,
+    o: ["`@auth.authenticate` rejected the token.",
+        "Authentication passed, then an `@auth.on` handler for this action refused the caller.",
+        "`auth.path` in `langgraph.json` points to a missing file.",
+        "The thread was created without a checkpointer."],
+    a: [1],
+    why: "Two questions, two status codes. Authentication (who are you?) fails with 401. Authorization (may you do this?) fails with 403, and it runs only after authentication has returned an identity. A valid token plus a 403 means an `@auth.on` handler said no.",
+    doc: ["Authentication and access control", "/langsmith/auth"] },
+
+  { d: "Monitor", t: "Reading traces",
+    q: "The same question was traced before and after a prompt change, and the newer run is 4 seconds slower. How do you find which step got slower?",
+    o: ["Read the p50 and p99 latency charts on the dashboard.",
+        "Compare the total latency of the two root runs.",
+        "Open both trace trees and compare latency run by run.",
+        "Compare the total token counts of the two traces."],
+    a: [2],
+    why: "A trace is a tree of runs, and each run records its own latency. Lining up the matching runs in the two trees shows exactly which node grew. Root totals and dashboard percentiles tell you that something is slower, not where.",
+    doc: ["Observability concepts", "/langsmith/observability-concepts"] },
+
+  { d: "Build", t: "Context engineering",
+    q: "In LangChain's context-engineering guide for `create_agent`, what separates trimming messages inside `wrap_model_call` from `SummarizationMiddleware`?",
+    o: ["Trimming rewrites state. Summarization changes only one model call.",
+        "Trimming changes what one model call sees and leaves state alone. Summarization replaces old messages in state with a summary.",
+        "Neither touches state.",
+        "Both delete messages from state. Only summarization costs a model call."],
+    a: [1],
+    why: "Changes made to the request inside `wrap_model_call` are transient: they last for that call and the saved history is untouched. Summarization is a life-cycle change that persists: old messages in state are replaced by a summary for all later turns.",
+    trap: "Deep Agents differs. Its built-in summarization changes what the model is sent and keeps the persisted messages, writing the original conversation to the filesystem. Check which library a question is about.",
+    doc: ["Context engineering in agents", "/oss/python/langchain/context-engineering"] },
+
+  { d: "Monitor", t: "Alerting",
+    q: "After a new prompt ships, you want a notification if users' average `answer_helpfulness` rating drops. What do you set up?",
+    o: ["An Errors alert filtered by the tag `answer_helpfulness`.",
+        "A Feedback Score alert on the `answer_helpfulness` key that fires when the average falls below a threshold.",
+        "A Run Count alert on the percentage of runs.",
+        "A Latency alert on average response time."],
+    a: [1],
+    why: "The Feedback Score metric averages one feedback key over the window, and you choose the key. It works for end-user feedback and for online evaluator scores alike, so the same mechanism can alert on a judge's results.",
+    doc: ["Alerts", "/langsmith/alerts"] },
+
+  { d: "Monitor", t: "Grouping traces",
+    q: "You call the SDK's thread listing to review conversations from three weeks ago and get nothing back, although the traces exist. What is the most likely cause?",
+    o: ["Threads are indexed once a day.",
+        "The call looks back only one day unless you pass an earlier `min_start_time`.",
+        "Old threads are archived and have to be restored first.",
+        "Only the first 10 threads are ever returned."],
+    a: [1],
+    why: "`min_start_time` defaults to one day ago, so older threads fall outside the window. Pass an earlier `min_start_time` to widen it.",
+    doc: ["Query threads", "/langsmith/query-threads"] },
+
+  { d: "Deploy", t: "Secret handling",
+    q: "Which three statements about secrets and the revisions of a LangSmith deployment are accurate?",
+    o: ["A new revision can add, remove or change environment variables and secrets.",
+        "Rotating a credential normally means creating a new revision.",
+        "Changing a secret in a new revision rewrites it for earlier revisions too.",
+        "An earlier revision keeps the environment it was created with.",
+        "Secrets belong in the committed `langgraph.json`."],
+    a: [0, 1, 3],
+    why: "Each revision is a deployed version of your app with its own environment. The revision form lets you add, remove or update variables and secrets (stored values are never shown), so rotating a key goes through a new revision. Earlier revisions are not edited in place, and secrets never belong in a file under version control.",
+    doc: ["Agent Server revisions", "/langsmith/agent-server-revisions"] },
+
+  { d: "Test", t: "Online vs offline",
+    q: "You are configuring an online LLM-as-judge evaluator and want it selective and cheap. Which three settings exist for that?",
+    o: ["A filter, so only runs matching your conditions trigger it.",
+        "A reference dataset the rule compares each trace with.",
+        "A sampling rate, so only a share of the matching runs is scored.",
+        "A weekly spend limit for the evaluator, which can override the organization default.",
+        "A baseline experiment that traces have to beat."],
+    a: [0, 2, 3],
+    why: "Online evaluators run on production traces, where no reference output exists, so there is no reference dataset or baseline to attach. Focus and cost are controlled with a filter (which runs), a sampling rate (what share of them, for example 0.1 for 10%) and a weekly spend cap that pauses the evaluator when it is reached.",
+    doc: ["Online LLM-as-judge evaluators", "/langsmith/online-evaluations-llm-as-judge"] },
+
+  { d: "Build", t: "AGENTS.md and SKILL.md",
+    q: "You review the frontmatter of several `SKILL.md` files. Which three statements are correct?",
+    o: ["`name` is required and must match the parent directory name.",
+        "`license` is required.",
+        "`description` is required and has at most 1,024 characters.",
+        "`allowed-tools` is optional and pre-approves tools the skill may use.",
+        "`metadata` is required and must hold a version.",
+        "`compatibility` is required and names the sandbox provider."],
+    a: [0, 2, 3],
+    why: "Only `name` and `description` are required. `name` is lowercase letters, digits and hyphens, 1 to 64 characters, and equals the directory name. `description` has at most 1,024 characters and is all the agent sees at startup. `license`, `compatibility` (environment needs, at most 500 characters), `metadata` and `allowed-tools` (experimental) are optional.",
+    doc: ["Deep Agents skills: frontmatter fields", "/oss/python/deepagents/skills#frontmatter-fields"] },
+
+  { d: "Deploy", t: "Authentication and authorization",
+    q: "A deployment registers `@auth.on`, `@auth.on.threads` and `@auth.on.threads.create`. A request creates a thread. Which handler runs?",
+    o: ["All three, from general to specific.",
+        "`@auth.on` only, because global handlers come first.",
+        "`@auth.on.threads.create` only.",
+        "`@auth.on.threads`, with `create` as a fallback."],
+    a: [2],
+    why: "The most specific matching handler is used, and the more general ones are not called for that resource and action. A thread update, which has no specific handler here, would fall to `@auth.on.threads`.",
+    doc: ["Authentication and access control", "/langsmith/auth"] },
+
+  { d: "Monitor", t: "Reading traces",
+    q: "You want to cut this agent's latency. Which reading does the trace support?",
+    code: `run_type  name               status    latency   tokens (in/out)
+chain     ReportAgent        success   21.3s     -
+├─ llm    plan               success    1.6s     640/80
+├─ tool   load_sales         success    0.7s     -
+├─ tool   build_report       success   16.4s     -
+│  └─ llm draft_sections     success   15.8s     9,200/2,600
+└─ llm    final_answer       success    2.3s     1,300/240`,
+    o: ["The code of `build_report` is the bottleneck: 16.4s of 21.3s.",
+        "The root run is the bottleneck: it has the largest number.",
+        "The nested `draft_sections` model call is the bottleneck: 15.8s, inside `build_report`.",
+        "`plan` and `final_answer` are the bottleneck: they are top-level model calls."],
+    a: [2],
+    why: "A parent's latency includes its children. `build_report` took 16.4s, but 15.8s of that was the model call nested inside it, so the tool's own code cost about 0.6s. Follow the time down to the leaf before you optimise anything.",
+    doc: ["Observability concepts", "/langsmith/observability-concepts"] },
+
+  { d: "Monitor", t: "Cost tracking",
+    q: "In a custom dashboard chart, which three aggregations can you apply to a Tokens or Cost metric?",
+    o: ["Sum", "Median", "Average", "Mode", "Percentile", "Standard deviation"],
+    a: [0, 2, 4],
+    why: "Tokens and Cost offer Sum, Average and Percentile. For comparison, Latency offers Average and Percentile (p50 or p99), and Feedback offers Average, Minimum and Maximum.",
+    doc: ["Dashboards", "/langsmith/dashboards"] },
+
+  { d: "Monitor", t: "Grouping traces",
+    q: "You need whole multi-turn conversations from production to fine-tune a smaller model. What is the most direct way to get them out of LangSmith?",
+    o: ["Query the project's threads with the SDK and export each thread's traces in order.",
+        "Filter traces by user ID and join the runs by timestamp yourself.",
+        "Download logs from the model provider and group them by API key.",
+        "Add single runs to a dataset with a rule and export the rows."],
+    a: [0],
+    why: "A thread is LangSmith's unit for a conversation: all traces that share a thread ID. The SDK lists threads and returns each thread's traces in ascending start time, so a conversation comes out whole and in order.",
+    doc: ["Query threads", "/langsmith/query-threads"] },
+];
+
+const DOMAINS = ["Build", "Test", "Deploy", "Monitor"];
+const KEY = "lcae-mock-01";
+const LETTERS = "ABCDEF";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+let filter = "All";
+// Answer-key mode: every answer revealed, nothing saved. Set by data-mode="answers" on <html>.
+const STUDY = document.documentElement.dataset.mode === "answers";
+if (STUDY) { state = {}; Q.forEach((item, i) => { state[i] = item.a.slice(); }); }
+
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const fmt = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+const pad = n => String(n).padStart(2, "0");
+const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const save = () => { if (STUDY) return; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+const list = document.getElementById("list");
+const cards = [];
+
+Q.forEach((item, i) => {
+  const multi = item.a.length > 1;
+  const card = el("article", "q");
+  card.dataset.domain = item.d;
+
+  const head = el("div", "q-head");
+  head.append(el("span", "q-num", pad(i + 1)));
+  head.append(el("span", "q-tag", "<b>" + item.d + "</b> · " + esc(item.t)));
+  const stateTag = el("span", "q-state");
+  head.append(stateTag);
+  card.append(head);
+
+  card.append(el("p", "q-text", fmt(item.q)));
+  if (item.code) { const pre = el("pre"); pre.textContent = item.code; card.append(pre); }
+  if (multi) card.append(el("p", "q-pick", "Pick " + item.a.length + "."));
+
+  const opts = el("div", "opts");
+  const buttons = item.o.map((text, k) => {
+    const b = el("button", "opt");
+    b.type = "button";
+    b.setAttribute("aria-pressed", "false");
+    b.append(el("span", "letter", LETTERS[k]));
+    b.append(el("span", "label", fmt(text)));
+    b.append(el("span", "mark", ""));
+    b.addEventListener("click", () => pick(i, k));
+    opts.append(b);
+    return b;
+  });
+  card.append(opts);
+
+  let check = null;
+  if (multi) {
+    check = el("button", "check", "Check answer");
+    check.type = "button";
+    check.disabled = true;
+    check.addEventListener("click", () => reveal(i));
+    card.append(check);
+  }
+
+  const why = el("div", "why");
+  why.hidden = true;
+  why.setAttribute("aria-live", "polite");
+  card.append(why);
+
+  list.append(card);
+  cards.push({ card, buttons, check, why, stateTag, picked: [] });
+});
+
+function pick(i, k) {
+  const c = cards[i], item = Q[i];
+  if (state[i]) return;
+  if (item.a.length === 1) { c.picked = [k]; reveal(i); return; }
+  const at = c.picked.indexOf(k);
+  if (at >= 0) c.picked.splice(at, 1);
+  else if (c.picked.length < item.a.length) c.picked.push(k);
+  c.buttons.forEach((b, n) => b.setAttribute("aria-pressed", String(c.picked.includes(n))));
+  const left = item.a.length - c.picked.length;
+  c.check.disabled = left !== 0;
+  c.check.textContent = left === 0 ? "Check answer" : "Pick " + left + " more";
+}
+
+function reveal(i) {
+  const c = cards[i];
+  state[i] = c.picked.slice().sort();
+  save();
+  paint(i);
+  refresh();
+}
+
+function paint(i) {
+  const c = cards[i], item = Q[i], picked = state[i];
+  if (!picked) return;
+  const ok = same(picked, item.a);
+  c.buttons.forEach((b, k) => {
+    b.disabled = true;
+    b.setAttribute("aria-pressed", String(picked.includes(k)));
+    const right = item.a.includes(k), chosen = picked.includes(k);
+    const mark = b.querySelector(".mark");
+    b.classList.remove("right", "wrong", "dim");
+    if (right) { b.classList.add("right"); mark.textContent = STUDY ? "Answer" : chosen ? "Correct" : "Correct, missed"; }
+    else if (chosen) { b.classList.add("wrong"); mark.textContent = "Your pick"; }
+    else { b.classList.add("dim"); mark.textContent = ""; }
+  });
+  if (c.check) c.check.hidden = true;
+  c.stateTag.textContent = STUDY ? "" : ok ? "Correct" : "Missed";
+  c.stateTag.className = "q-state" + (ok ? "" : " miss");
+
+  const letters = item.a.map(k => LETTERS[k]).join(", ");
+  let html = '<p class="verdict' + (ok ? "" : " miss") + '">' + (STUDY ? "Answer: " + letters + "." : ok ? "Correct." : "Not quite. The answer is " + letters + ".") + "</p>";
+  html += "<p>" + fmt(item.why) + "</p>";
+  if (item.trap) html += '<p class="trap"><b>Trap:</b> ' + fmt(item.trap) + "</p>";
+  html += '<p><a href="' + DOCS + item.doc[1] + '" target="_blank" rel="noopener">Docs: ' + esc(item.doc[0]) + "</a></p>";
+  c.why.innerHTML = html;
+  c.why.hidden = false;
+}
+
+function tally() {
+  const per = {};
+  DOMAINS.forEach(d => per[d] = { total: 0, done: 0, right: 0 });
+  let done = 0, right = 0;
+  Q.forEach((item, i) => {
+    per[item.d].total++;
+    if (state[i]) {
+      done++; per[item.d].done++;
+      if (same(state[i], item.a)) { right++; per[item.d].right++; }
+    }
+  });
+  return { per, done, right };
+}
+
+function refresh() {
+  const t = tally();
+  document.getElementById("tally").innerHTML = t.right + " correct <span>· " + t.done + " of " + Q.length + " answered</span>";
+  document.getElementById("fill").style.width = (100 * t.done / Q.length) + "%";
+  document.getElementById("score-title").textContent = t.right + " of " + Q.length;
+  const lead = document.getElementById("score-lead");
+  if (t.done === 0) lead.textContent = "Answer a question to start the scorecard.";
+  else if (t.done < Q.length) lead.textContent = (Q.length - t.done) + " still to answer. " + Math.round(100 * t.right / t.done) + "% correct so far.";
+  else lead.textContent = "All answered. " + Math.round(100 * t.right / Q.length) + "% correct. Re-read the explanations for the ones you missed, then reset and go again.";
+  const doms = document.getElementById("doms");
+  doms.innerHTML = "";
+  DOMAINS.forEach(d => {
+    const p = t.per[d], row = el("div", "dom");
+    row.append(el("span", "name", d));
+    const rail = el("span", "rail"), bar = el("i");
+    bar.style.width = (100 * p.right / p.total) + "%";
+    rail.append(bar); row.append(rail);
+    row.append(el("span", "num", p.right + " of " + p.total + " correct"));
+    doms.append(row);
+  });
+  cloud(STUDY ? "KEY" : pad(t.right) + "/" + Q.length);
+  if (STUDY) {
+    document.getElementById("tally").innerHTML = "Answer key <span>· all " + Q.length + " answers shown</span>";
+    document.getElementById("reset").hidden = true;
+    document.getElementById("score-title").textContent = "Answer key";
+    lead.textContent = "Every answer is shown here. Open mock-exam-01.html to test yourself.";
+    doms.innerHTML = "";
+  }
+}
+
+/* ---------- filter and reset ---------- */
+const chips = document.getElementById("chips");
+["All"].concat(DOMAINS).forEach(name => {
+  const b = el("button", "chip", name);
+  b.type = "button";
+  b.setAttribute("aria-pressed", String(name === "All"));
+  b.addEventListener("click", () => {
+    filter = name;
+    [...chips.children].forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    cards.forEach(c => c.card.hidden = filter !== "All" && c.card.dataset.domain !== filter);
+  });
+  chips.append(b);
+});
+
+const resetBtn = document.getElementById("reset");
+let armed = 0;
+resetBtn.addEventListener("click", () => {
+  if (!armed) {
+    resetBtn.textContent = "Click again to clear answers";
+    armed = setTimeout(() => { armed = 0; resetBtn.textContent = "Reset"; }, 3000);
+    return;
+  }
+  clearTimeout(armed); armed = 0; resetBtn.textContent = "Reset";
+  state = {}; save();
+  cards.forEach((c, i) => {
+    c.picked = [];
+    c.buttons.forEach(b => { b.disabled = false; b.className = "opt"; b.setAttribute("aria-pressed", "false"); b.querySelector(".mark").textContent = ""; });
+    if (c.check) { c.check.hidden = false; c.check.disabled = true; c.check.textContent = "Check answer"; }
+    c.why.hidden = true; c.why.innerHTML = "";
+    c.stateTag.textContent = ""; c.stateTag.className = "q-state";
+  });
+  refresh();
+  window.scrollTo({ top: 0 });
+});
+
+/* ---------- dot cloud: the score, drawn in dots ---------- */
+const cv = document.getElementById("cloud"), cx = cv.getContext("2d");
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let dots = [], raf = 0, snap = 0, lastText = "";
+
+function targets(text) {
+  const w = cv.width, h = cv.height;
+  const off = document.createElement("canvas");
+  off.width = w; off.height = h;
+  const c = off.getContext("2d");
+  c.fillStyle = "#fff";
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  let size = h * 0.98;
+  c.font = "400 " + size + "px 'League Gothic', 'Arial Narrow', Impact, sans-serif";
+  const wide = c.measureText(text).width;
+  if (wide > w * 0.94) { size *= (w * 0.94) / wide; c.font = "400 " + size + "px 'League Gothic', 'Arial Narrow', Impact, sans-serif"; }
+  c.fillText(text, w / 2, h / 2 + size * 0.04);
+  const data = c.getImageData(0, 0, w, h).data;
+  const step = Math.max(5, Math.round(w / 110));
+  const pts = [];
+  for (let y = step / 2 | 0; y < h; y += step)
+    for (let x = step / 2 | 0; x < w; x += step)
+      if (data[(y * w + x) * 4 + 3] > 120) pts.push([x, y]);
+  return { pts, r: step * 0.3 };
+}
+
+function draw(r) {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  cx.fillStyle = "#f3f4f2";
+  for (const d of dots) { cx.beginPath(); cx.arc(d.x, d.y, r, 0, 6.2832); cx.fill(); }
+}
+
+function cloud(text) {
+  if (text) lastText = text;
+  const ratio = window.devicePixelRatio || 1;
+  const w = Math.round(cv.clientWidth * ratio), h = Math.round(cv.clientHeight * ratio);
+  if (!w || !h) return;
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const { pts, r } = targets(lastText);
+  while (dots.length < pts.length) dots.push({ x: Math.random() * w, y: Math.random() * h, tx: 0, ty: 0 });
+  dots.length = pts.length;
+  pts.forEach((p, n) => { dots[n].tx = p[0]; dots[n].ty = p[1]; });
+  const settle = () => { dots.forEach(d => { d.x = d.tx; d.y = d.ty; }); draw(r); };
+  cancelAnimationFrame(raf); clearTimeout(snap);
+  if (still) { settle(); return; }
+  const tick = () => {
+    let moving = false;
+    for (const d of dots) {
+      d.x += (d.tx - d.x) * 0.14; d.y += (d.ty - d.y) * 0.14;
+      if (Math.abs(d.tx - d.x) > 0.4 || Math.abs(d.ty - d.y) > 0.4) moving = true;
+    }
+    draw(r);
+    if (moving) raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  snap = setTimeout(() => { cancelAnimationFrame(raf); settle(); }, 1400);
+}
+
+Q.forEach((_, i) => paint(i));
+refresh();
+if (document.fonts && document.fonts.load) document.fonts.load("400 100px 'League Gothic'").then(() => cloud());
+window.addEventListener("resize", () => cloud());
+</script>
+</body>
+</html>
