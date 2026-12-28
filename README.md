@@ -131,3 +131,7 @@ Section 4 sends traces to LangSmith and reads them back.
 I wrote these demos with Claude as a study partner. Every demo was run and its output read before its
 lesson was written, and facts were checked against the LangChain and LangSmith docs as they stood in
 December 2026. Versions are pinned in [`pyproject.toml`](pyproject.toml).
+
+## License
+
+[MIT](LICENSE)
