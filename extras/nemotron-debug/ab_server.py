@@ -11,8 +11,8 @@ import sys
 import time
 import urllib.request
 
-EXE = os.environ.get("LLAMA_EXE", r"C:\Users\Zakaria\llama\llama-server.exe")
-MODEL = r"D:\models\nemotron-3.5-lightning\NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q6_K_XL.gguf"
+EXE = os.environ.get("LLAMA_EXE", "llama-server")  # path to llama-server, or on PATH
+MODEL = os.environ.get("LLAMA_MODEL", "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q6_K_XL.gguf")
 PORT = 8085
 ROOT = f"http://127.0.0.1:{PORT}"
 LOGDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ab-logs")
