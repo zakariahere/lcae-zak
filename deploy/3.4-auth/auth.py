@@ -5,6 +5,14 @@ AuthZ (@auth.on...):        WHAT may you do? Runs per resource and action.
 
 The tokens are FAKE and hardcoded on purpose. A real server would verify a JWT
 from an identity provider (Auth0, Okta, Supabase...) instead.
+
+The most specific handler wins, so the catch-all @auth.on is the fallback for
+every action nobody wrote a handler for. It therefore DENIES writes by default:
+a write handler you forget to add fails closed, not open.
+
+Threads, assistants and crons are isolated with an owner metadata filter.
+The store has no owner metadata: it is isolated by forcing the caller's
+identity to the front of the namespace, in its own @auth.on.store handler.
 """
 
 from langgraph_sdk import Auth
@@ -15,6 +23,13 @@ USERS = {
     "alice-token": {"identity": "alice", "permissions": ["threads:write"]},
     "bob-token": {"identity": "bob", "permissions": []},  # read-only user
 }
+
+READ_ACTIONS = {"read", "search"}
+
+
+def require_write(ctx: Auth.types.AuthContext) -> None:
+    if "threads:write" not in ctx.permissions:
+        raise Auth.exceptions.HTTPException(status_code=403, detail="Needs threads:write")
 
 
 @auth.authenticate
@@ -28,15 +43,35 @@ async def authenticate(authorization: str | None) -> Auth.types.MinimalUserDict:
 
 @auth.on
 async def owner_only(ctx: Auth.types.AuthContext, value: dict):
-    """Every resource and action: stamp the owner on create, filter by owner on read."""
-    value.setdefault("metadata", {})["owner"] = ctx.user.identity
+    """Fallback for threads, assistants and crons: reads are filtered by owner,
+    every other action (create, update, delete, create_run) needs threads:write."""
+    if ctx.action not in READ_ACTIONS:
+        require_write(ctx)
+        value.setdefault("metadata", {})["owner"] = ctx.user.identity
     return {"owner": ctx.user.identity}
 
 
 @auth.on.threads.create
 async def create_thread(ctx: Auth.types.AuthContext, value: dict):
     """More specific than @auth.on, so it wins for thread creation."""
-    if "threads:write" not in ctx.permissions:
-        raise Auth.exceptions.HTTPException(status_code=403, detail="Needs threads:write")
+    require_write(ctx)
     value.setdefault("metadata", {})["owner"] = ctx.user.identity
     return {"owner": ctx.user.identity}
+
+
+@auth.on.threads.create_run
+async def create_run(ctx: Auth.types.AuthContext, value: dict):
+    """Starting a run is a write. The owner filter keeps it to the caller's threads."""
+    require_write(ctx)
+    return {"owner": ctx.user.identity}
+
+
+@auth.on.store
+async def own_namespace(ctx: Auth.types.AuthContext, value: dict):
+    """Store: a metadata filter does nothing here. Rewrite the namespace instead,
+    so every caller only ever reaches items under (identity, ...)."""
+    if ctx.action in {"put", "delete"}:
+        require_write(ctx)
+    ns = tuple(value.get("namespace") or ())
+    if ns[:1] != (ctx.user.identity,):
+        value["namespace"] = (ctx.user.identity, *ns)
