@@ -61,9 +61,20 @@ async def create_thread(ctx: Auth.types.AuthContext, value: dict):
 
 @auth.on.threads.create_run
 async def create_run(ctx: Auth.types.AuthContext, value: dict):
-    """Starting a run is a write. The owner filter keeps it to the caller's threads."""
+    """Starting a run is a write. The owner filter keeps it to the caller's threads.
+
+    With if_not_exists="create" the run also creates its thread, and that thread
+    takes its metadata from the run, not from @auth.on.threads.create. So stamp the
+    owner here too, in both places a client can set it: the run metadata and the
+    config metadata. Otherwise the new thread has no owner (nobody can see it), or
+    one the client chose (it shows up in someone else's list)."""
     require_write(ctx)
-    return {"owner": ctx.user.identity}
+    me = ctx.user.identity
+    value["metadata"] = {**(value.get("metadata") or {}), "owner": me}
+    config = (value.get("kwargs") or {}).get("config")
+    if isinstance(config, dict):
+        config["metadata"] = {**(config.get("metadata") or {}), "owner": me}
+    return {"owner": me}
 
 
 @auth.on.store
